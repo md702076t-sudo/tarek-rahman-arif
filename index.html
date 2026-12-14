@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarek Rahman Arif | Official Website & Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #090d16, #162032);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Navbar */
+        header {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 25px;
+            background: rgba(30, 41, 59, 0.65);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #38bdf8;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        .admin-nav-btn {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid #38bdf8;
+            background: rgba(56, 189, 248, 0.12);
+            color: #38bdf8;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .admin-nav-btn:hover {
+            background: #38bdf8;
+            color: #090d16;
+        }
+
+        /* Admin Bar */
+        .admin-bar {
+            width: 100%;
+            max-width: 1000px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            border-radius: 14px;
+            padding: 12px 20px;
+            margin-bottom: 25px;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .admin-bar.active {
+            display: flex;
+        }
+
+        .admin-badge {
+            color: #34d399;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .admin-bar-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-sm {
+            padding: 7px 14px;
+            border-radius: 8px;
+            border: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .btn-save {
+            background: #10b981;
+            color: #06281e;
+        }
+
+        .btn-reset {
+            background: #ef4444;
+            color: #ffffff;
+        }
+
+        .btn-logout {
+            background: #475569;
+            color: #ffffff;
+        }
+
+        /* Main Cards */
+        .card {
+            background: rgba(30, 41, 59, 0.65);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 22px;
+            padding: 38px 28px;
+            max-width: 850px;
+            width: 100%;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .profile-top {
+            text-align: center;
+        }
+
+        .photo-wrapper {
+            position: relative;
+            width: 165px;
+            height: 165px;
+            margin: 0 auto 15px;
+        }
+
+        .profile-pic {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #38bdf8;
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.35);
+            background-color: #1e293b;
+        }
+
+        .upload-btn {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: #38bdf8;
+            color: #0f172a;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+            transition: 0.3s;
+        }
+
+        .upload-btn:hover {
+            transform: scale(1.1);
+            background: #7dd3fc;
+        }
+
+        h1 {
+            font-size: 2.05rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+
+        .tagline {
+            color: #38bdf8;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        /* Social Links */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .social-btn {
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #fff;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .fb { background: #1877f2; }
+        .yt { background: #ff0000; }
+        .ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .wa { background: #25d366; color: #090d16; }
+
+        .social-btn:hover {
+            transform: translateY(-3px);
+            opacity: 0.92;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 1.38rem;
+            color: #38bdf8;
+            margin-bottom: 20px;
+            border-left: 4px solid #38bdf8;
+            padding-left: 12px;
+        }
+
+        /* Biodata Grid */
+        .biodata-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 15px;
+        }
+
+        .info-box {
+            background: rgba(15, 23, 42, 0.65);
+            padding: 15px 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .info-label {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: #f1f5f9;
+            word-break: break-word;
+        }
+
+        /* Admin Editor Panel */
+        .admin-panel {
+            display: none;
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            background: rgba(15, 23, 42, 0.85);
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 0.82rem;
+            color: #cbd5e1;
+        }
+
+        .form-group input, .form-group select {
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid #475569;
+            background: #090d16;
+            color: #ffffff;
+            outline: none;
+            font-size: 0.9rem;
+        }
+
+        .form-group input:focus {
+            border-color: #38bdf8;
+        }
+
+        /* Photo Gallery */
+        .upload-zone {
+            border: 2px dashed #475569;
+            border-radius: 14px;
+            padding: 22px;
+            text-align: center;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: 0.3s;
+            background: rgba(15, 23, 42, 0.45);
+        }
+
+        .upload-zone:hover {
+            border-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.06);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 14px;
+        }
+
+        .media-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            background: #0f172a;
+        }
+
+        .media-item img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .delete-media-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(239, 68, 68, 0.92);
+            color: #fff;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: bold;
+            display: none;
+        }
+
+        body.is-admin .delete-media-btn {
+            display: block;
+        }
+
+        /* Video Section */
+        .video-input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .video-input-group input {
+            flex: 1;
+            min-width: 220px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: #fff;
+            outline: none;
+        }
+
+        .video-input-group button {
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: none;
+            background: #38bdf8;
+            color: #090d16;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .video-card {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .video-card iframe, .video-card video {
+            width: 100%;
+            height: 200px;
+            border: none;
+            display: block;
+        }
+
+        /* Login Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 999;
+        }
+
+        .modal-backdrop.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #1e293b;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 18px;
+            padding: 28px 24px;
+            max-width: 380px;
+            width: 100%;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-box h3 {
+            color: #38bdf8;
+            margin-bottom: 8px;
+            font-size: 1.25rem;
+        }
+
+        .modal-box p {
+            color: #94a3b8;
+            font-size: 0.83rem;
+            margin-bottom: 16px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 14px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: #10b981;
+            color: #06281e;
+            font-weight: 600;
+            padding: 12px 18px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            transform: translateY(15px);
+            transition: 0.3s;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            margin-top: 15px;
+            margin-bottom: 25px;
+            color: #64748b;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo" id="header-logo">Tarek Rahman Arif</div>
+        <nav>
+            <a href="#profile">Home</a>
+            <a href="#biodata">Biodata</a>
+            <a href="#photos">Photos</a>
+            <a href="#videos">Videos</a>
+            <button class="admin-nav-btn" id="admin-toggle-btn" onclick="handleAdminButton()">🔐 Admin Login</button>
+        </nav>
+    </header>
+
+    <!-- Active Admin Status Bar -->
+    <div class="admin-bar" id="admin-bar">
+        <div class="admin-badge">✅ এডমিন মোড চালু আছে — আপনি ওয়েবসাইটের সব তথ্য ও ছবি নিয়ন্ত্রণ করতে পারছেন</div>
+        <div class="admin-bar-actions">
+            <button class="btn-sm btn-save" onclick="saveAdminChanges()">💾 পরিবর্তন সেভ করুন</button>
+            <button class="btn-sm btn-reset" onclick="resetAllData()">♻️ ডিফল্ট রিসেট</button>
+            <button class="btn-sm btn-logout" onclick="logoutAdmin()">লগআউট</button>
+        </div>
+    </div>
+
+    <!-- Admin Control Panel -->
+    <section class="card admin-panel" id="admin-panel">
+        <h2 class="section-title">এডমিন কন্ট্রোল প্যানেল (Admin Panel)</h2>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label>ওয়েবসাইট / প্রোফাইল নাম</label>
+                <input type="text" id="input-name">
+            </div>
+            <div class="form-group">
+                <label>ট্যাগলাইন / পরিচয়</label>
+                <input type="text" id="input-tagline">
+            </div>
+            <div class="form-group">
+                <label>পেশা (Profession)</label>
+                <input type="text" id="input-profession">
+            </div>
+            <div class="form-group">
+                <label>ঠিকানা (Location)</label>
+                <input type="text" id="input-location">
+            </div>
+            <div class="form-group">
+                <label>ভাষা (Languages)</label>
+                <input type="text" id="input-languages">
+            </div>
+            <div class="form-group">
+                <label>শখ (Interests)</label>
+                <input type="text" id="input-interests">
+            </div>
+            <div class="form-group">
+                <label>ইমেইল (Email)</label>
+                <input type="text" id="input-email">
+            </div>
+            <div class="form-group">
+                <label>নতুন এডমিন পিন/পাসওয়ার্ড (ঐচ্ছিক)</label>
+                <input type="password" id="input-new-pin" placeholder="পরিবর্তন করতে চাইলে লিখুন">
+            </div>
+        </div>
+
+        <h3 style="font-size: 1rem; color: #38bdf8; margin-bottom: 12px;">সোশ্যাল মিডিয়া লিংক সেট করুন</h3>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Facebook লিংক</label>
+                <input type="text" id="input-fb">
+            </div>
+            <div class="form-group">
+                <label>YouTube লিংক</label>
+                <input type="text" id="input-yt">
+            </div>
+            <div class="form-group">
+                <label>Instagram লিংক</label>
+                <input type="text" id="input-ig">
+            </div>
+            <div class="form-group">
+                <label>WhatsApp লিংক (যেমন: https://wa.me/8801XXXXXXXXX)</label>
+                <input type="text" id="input-wa">
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn-sm btn-save" onclick="saveAdminChanges()">💾 সব তথ্য সেভ করুন</button>
+            <button class="btn-sm" style="background: #38bdf8; color: #090d16;" onclick="document.getElementById('photo-input').click()">🖼️ প্রোফাইল ছবি পরিবর্তন</button>
+        </div>
+    </section>
+
+    <!-- Profile & Social Links -->
+    <section class="card profile-top" id="profile">
+        <div class="photo-wrapper">
+            <img id="profile-image" class="profile-pic" src="https://via.placeholder.com/170/1e293b/38bdf8?text=Tarek+Arif" alt="Tarek Rahman Arif">
+            <button class="upload-btn" onclick="handlePhotoUploadClick()" title="প্রোফাইল ফটো আপলোড">📷</button>
+            <input type="file" id="photo-input" accept="image/*" style="display: none;">
+        </div>
+        <p style="font-size: 0.8rem; color: #94a3b8; margin-bottom: 12px;" id="photo-hint">ক্যামেরা বাটনে ক্লিক করে আপনার প্রোফাইল ছবি সেট করুন</p>
+
+        <h1 id="display-name">Tarek Rahman Arif</h1>
+        <p class="tagline" id="display-tagline">Digital Creator &bull; Gamer &bull; Personal Portfolio</p>
+
+        <div class="social-links">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" id="link-fb" class="social-btn fb">Facebook</a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" id="link-yt" class="social-btn yt">YouTube</a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" id="link-ig" class="social-btn ig">Instagram</a>
+            <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" id="link-wa" class="social-btn wa">WhatsApp</a>
+        </div>
+    </section>
+
+    <!-- Biodata Section -->
+    <section class="card" id="biodata">
+        <h2 class="section-title">আমার বায়োডাটা (About Me)</h2>
+        <div class="biodata-grid">
+            <div class="info-box">
+                <div class="info-label">পুরো নাম (Full Name)</div>
+                <div class="info-value" id="bio-name">Tarek Rahman Arif</div>
+            </div>
+            <div class="info-box">
+                <div class="info-label">পেশা / পরিচয় (Profession)</div>
+                <div class="info-value" id="bio-profession">Content Creator & Digital Enthusiast</div>
+            </div>
+            <div class="info-box">
+                <div class="info-label">ঠিকানা (Location)</div>
+                <div class="info-value" id="bio-location">Chittagong Division, Bangladesh</div>
+            </div>
+            <div class="info-box">
+                <div class="info-label">ভাষা (Languages)</div>
+                <div class="info-value" id="bio-languages">বাংলা, English</div>
+            </div>
+            <div class="info-box">
+                <div class="info-label">শখ (Interests)</div>
+                <div class="info-value" id="bio-interests">Video Editing, Gaming, Photography</div>
+            </div>
+            <div class="info-box">
+                <div class="info-label">ইমেইল (Email)</div>
+                <div class="info-value" id="bio-email">tarekrahmanarif@gmail.com</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Personal Photo Gallery -->
+    <section class="card" id="photos">
+        <h2 class="section-title">পার্সোনাল ফটো গ্যালারি</h2>
+        <div class="upload-zone" onclick="document.getElementById('gallery-input').click()">
+            <p>📸 এখানে ক্লিক করে আপনার ফোন বা কম্পিউটার থেকে ছবি আপলোড করুন</p>
+            <input type="file" id="gallery-input" accept="image/*" multiple style="display: none;">
+        </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="card" id="videos">
+        <h2 class="section-title">আমার ভিডিও (Videos)</h2>
+        <div class="video-input-group">
+            <input type="text" id="yt-link" placeholder="এখানে আপনার YouTube ভিডিওর লিংক পেস্ট করুন...">
+            <button onclick="addYouTubeVideo()">ভিডিও যোগ করুন</button>
+            <button onclick="document.getElementById('local-video-input').click()" style="background: #475569; color: #fff;">ফোন থেকে ভিডিও</button>
+            <input type="file" id="local-video-input" accept="video/*" style="display: none;">
+        </div>
+        <div class="video-grid" id="video-grid"></div>
+    </section>
+
+    <footer id="footer-text">
+        &copy; 2026 Tarek Rahman Arif &bull; Built with Passion
+    </footer>
+
+    <!-- Admin Login Modal -->
+    <div class="modal-backdrop" id="login-modal">
+        <div class="modal-box">
+            <h3>🔐 Admin Login</h3>
+            <p>এডমিন প্যানেলে প্রবেশ করতে পিন/পাসওয়ার্ড দিন (ডিফল্ট পিন: <strong>1234</strong>)।</p>
+            <div class="form-group">
+                <label>Admin PIN / Password</label>
+                <input type="password" id="admin-pin-input" placeholder="পিন লিখুন...">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-sm btn-logout" onclick="closeLoginModal()">বাতিল</button>
+                <button class="btn-sm btn-save" onclick="verifyAdminPin()">লগইন</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">সেভ হয়েছে!</div>
+
+    <script>
+        const STORAGE_KEY_DATA = "tarek_site_data_v1";
+        const STORAGE_KEY_PIN = "tarek_admin_pin_v1";
+        const STORAGE_KEY_GALLERY = "tarek_gallery_v1";
+        const STORAGE_KEY_VIDEOS = "tarek_videos_v1";
+
+        const defaultSiteData = {
+            name: "Tarek Rahman Arif",
+            tagline: "Digital Creator • Gamer • Personal Portfolio",
+            profession: "Content Creator & Digital Enthusiast",
+            location: "Chittagong Division, Bangladesh",
+            languages: "বাংলা, English",
+            interests: "Video Editing, Gaming, Photography",
+            email: "tarekrahmanarif@gmail.com",
+            fb: "https://facebook.com",
+            yt: "https://youtube.com",
+            ig: "https://instagram.com",
+            wa: "https://wa.me/",
+            profilePic: "https://via.placeholder.com/170/1e293b/38bdf8?text=Tarek+Arif"
+        };
+
+        let isAdminLoggedIn = false;
+        let siteData = loadSiteData();
+        let galleryItems = loadGallery();
+        let videoItems = loadVideos();
+
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 2600);
+        }
+
+        function getAdminPin() {
+            return localStorage.getItem(STORAGE_KEY_PIN) || "1234";
+        }
+
+        function loadSiteData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_DATA);
+                return raw ? { ...defaultSiteData, ...JSON.parse(raw) } : { ...defaultSiteData };
+            } catch (e) {
+                return { ...defaultSiteData };
+            }
+        }
+
+        function loadGallery() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_GALLERY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function loadVideos() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_VIDEOS);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function renderSiteData() {
+            document.title = `${siteData.name} | Official Website`;
+            document.getElementById("header-logo").textContent = siteData.name;
+            document.getElementById("display-name").textContent = siteData.name;
+            document.getElementById("display-tagline").textContent = siteData.tagline;
+            document.getElementById("profile-image").src = siteData.profilePic || defaultSiteData.profilePic;
+
+            document.getElementById("bio-name").textContent = siteData.name;
+            document.getElementById("bio-profession").textContent = siteData.profession;
+            document.getElementById("bio-location").textContent = siteData.location;
+            document.getElementById("bio-languages").textContent = siteData.languages;
+            document.getElementById("bio-interests").textContent = siteData.interests;
+            document.getElementById("bio-email").textContent = siteData.email;
+
+            document.getElementById("link-fb").href = siteData.fb || "https://facebook.com";
+            document.getElementById("link-yt").href = siteData.yt || "https://youtube.com";
+            document.getElementById("link-ig").href = siteData.ig || "https://instagram.com";
+            document.getElementById("link-wa").href = siteData.wa || "https://wa.me/";
+
+            document.getElementById("footer-text").innerHTML = `&copy; 2026 ${siteData.name} &bull; Built with Passion`;
+
+            // Fill admin form fields
+            document.getElementById("input-name").value = siteData.name;
+            document.getElementById("input-tagline").value = siteData.tagline;
+            document.getElementById("input-profession").value = siteData.profession;
+            document.getElementById("input-location").value = siteData.location;
+            document.getElementById("input-languages").value = siteData.languages;
+            document.getElementById("input-interests").value = siteData.interests;
+            document.getElementById("input-email").value = siteData.email;
+            document.getElementById("input-fb").value = siteData.fb;
+            document.getElementById("input-yt").value = siteData.yt;
+            document.getElementById("input-ig").value = siteData.ig;
+            document.getElementById("input-wa").value = siteData.wa;
+            document.getElementById("input-new-pin").value = "";
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById("gallery-grid");
+            grid.innerHTML = "";
+            galleryItems.forEach((src, index) => {
+                const wrapper = document.createElement("div");
+                wrapper.className = "media-item";
+
+                const img = document.createElement("img");
+                img.src = src;
+                img.alt = `${siteData.name} Photo`;
+
+                const delBtn = document.createElement("button");
+                delBtn.className = "delete-media-btn";
+                delBtn.textContent = "✕";
+                delBtn.title = "ছবি মুছুন";
+                delBtn.onclick = () => deleteGalleryItem(index);
+
+                wrapper.appendChild(img);
+                wrapper.appendChild(delBtn);
+                grid.appendChild(wrapper);
+            });
+        }
+
+        function renderVideos() {
+            const grid = document.getElementById("video-grid");
+            grid.innerHTML = "";
+            videoItems.forEach((item, index) => {
+                const card = document.createElement("div");
+                card.className = "video-card";
+
+                if (item.type === "youtube") {
+                    const iframe = document.createElement("iframe");
+                    iframe.src = `https://www.youtube.com/embed/${item.videoId}`;
+                    iframe.allowFullscreen = true;
+                    card.appendChild(iframe);
+                } else if (item.type === "local") {
+                    const video = document.createElement("video");
+                    video.src = item.src;
+                    video.controls = true;
+                    card.appendChild(video);
+                }
+
+                const delBtn = document.createElement("button");
+                delBtn.className = "delete-media-btn";
+                delBtn.textContent = "✕";
+                delBtn.title = "ভিডিও মুছুন";
+                delBtn.onclick = () => deleteVideoItem(index);
+
+                card.appendChild(delBtn);
+                grid.appendChild(card);
+            });
+        }
+
+        function handleAdminButton() {
+            if (isAdminLoggedIn) {
+                document.getElementById("admin-panel").scrollIntoView({ behavior: "smooth" });
+            } else {
+                document.getElementById("login-modal").classList.add("active");
+                document.getElementById("admin-pin-input").focus();
+            }
+        }
+
+        function closeLoginModal() {
+            document.getElementById("login-modal").classList.remove("active");
+            document.getElementById("admin-pin-input").value = "";
+        }
+
+        function verifyAdminPin() {
+            const entered = document.getElementById("admin-pin-input").value.trim();
+            if (entered === getAdminPin()) {
+                isAdminLoggedIn = true;
+                document.body.classList.add("is-admin");
+                document.getElementById("admin-bar").classList.add("active");
+                document.getElementById("admin-panel").classList.add("active");
+                document.getElementById("admin-toggle-btn").textContent = "⚙️ Admin Panel";
+                closeLoginModal();
+                showToast("এডমিন মোড চালু হয়েছে!");
+            } else {
+                alert("ভুল পিন দিয়েছেন! ডিফল্ট পিন হলো 1234।");
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            document.body.classList.remove("is-admin");
+            document.getElementById("admin-bar").classList.remove("active");
+            document.getElementById("admin-panel").classList.remove("active");
+            document.getElementById("admin-toggle-btn").textContent = "🔐 Admin Login";
+            showToast("এডমিন মোড বন্ধ করা হয়েছে।");
+        }
+
+        function saveAdminChanges() {
+            siteData.name = document.getElementById("input-name").value.trim() || defaultSiteData.name;
+            siteData.tagline = document.getElementById("input-tagline").value.trim();
+            siteData.profession = document.getElementById("input-profession").value.trim();
+            siteData.location = document.getElementById("input-location").value.trim();
+            siteData.languages = document.getElementById("input-languages").value.trim();
+            siteData.interests = document.getElementById("input-interests").value.trim();
+            siteData.email = document.getElementById("input-email").value.trim();
+            siteData.fb = document.getElementById("input-fb").value.trim();
+            siteData.yt = document.getElementById("input-yt").value.trim();
+            siteData.ig = document.getElementById("input-ig").value.trim();
+            siteData.wa = document.getElementById("input-wa").value.trim();
+
+            const newPin = document.getElementById("input-new-pin").value.trim();
+            if (newPin) {
+                localStorage.setItem(STORAGE_KEY_PIN, newPin);
+            }
+
+            try {
+                localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(siteData));
+                renderSiteData();
+                showToast("সব পরিবর্তন সেভ করা হয়েছে!");
+            } catch (err) {
+                renderSiteData();
+                showToast("আপডেট হয়েছে (ছবির সাইজ বড় হওয়ায় ব্রাউজার স্টোরেজে সীমাবদ্ধতা থাকতে পারে)।");
+            }
+        }
+
+        function resetAllData() {
+            if (!confirm("আপনি কি সব তথ্য, ছবি ও ভিডিও ডিফল্ট অবস্থায় রিসেট করতে চান?")) return;
+            localStorage.removeItem(STORAGE_KEY_DATA);
+            localStorage.removeItem(STORAGE_KEY_GALLERY);
+            localStorage.removeItem(STORAGE_KEY_VIDEOS);
+            siteData = { ...defaultSiteData };
+            galleryItems = [];
+            videoItems = [];
+            renderSiteData();
+            renderGallery();
+            renderVideos();
+            showToast("ডিফল্ট রিসেট সম্পন্ন হয়েছে!");
+        }
+
+        function handlePhotoUploadClick() {
+            document.getElementById("photo-input").click();
+        }
+
+        document.getElementById("photo-input").addEventListener("change", function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                siteData.profilePic = event.target.result;
+                document.getElementById("profile-image").src = siteData.profilePic;
+                try {
+                    localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(siteData));
+                } catch (err) {}
+                showToast("প্রোফাইল ছবি আপডেট হয়েছে!");
+            };
+            reader.readAsDataURL(file);
+        });
+
+        document.getElementById("gallery-input").addEventListener("change", function(e) {
+            Array.from(e.target.files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    galleryItems.unshift(event.target.result);
+                    try {
+                        localStorage.setItem(STORAGE_KEY_GALLERY, JSON.stringify(galleryItems));
+                    } catch (err) {}
+                    renderGallery();
+                };
+                reader.readAsDataURL(file);
+            });
+            showToast("গ্যালারিতে ছবি যোগ হয়েছে!");
+        });
+
+        function deleteGalleryItem(index) {
+            if (!isAdminLoggedIn) return;
+            galleryItems.splice(index, 1);
+            try {
+                localStorage.setItem(STORAGE_KEY_GALLERY, JSON.stringify(galleryItems));
+            } catch (err) {}
+            renderGallery();
+            showToast("ছবি মুছে ফেলা হয়েছে।");
+        }
+
+        function addYouTubeVideo() {
+            const url = document.getElementById("yt-link").value.trim();
+            if (!url) return;
+
+            let videoId = "";
+            if (url.includes("youtu.be/")) {
+                videoId = url.split("youtu.be/")[1].split("?")[0];
+            } else if (url.includes("watch?v=")) {
+                videoId = url.split("watch?v=")[1].split("&")[0];
+            } else if (url.includes("shorts/")) {
+                videoId = url.split("shorts/")[1].split("?")[0];
+            }
+
+            if (videoId) {
+                videoItems.unshift({ type: "youtube", videoId });
+                try {
+                    localStorage.setItem(STORAGE_KEY_VIDEOS, JSON.stringify(videoItems));
+                } catch (err) {}
+                renderVideos();
+                document.getElementById("yt-link").value = "";
+                showToast("YouTube ভিডিও যোগ হয়েছে!");
+            } else {
+                alert("সঠিক YouTube ভিডিও বা Shorts লিংক দিন।");
+            }
+        }
+
+        document.getElementById("local-video-input").addEventListener("change", function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const objectUrl = URL.createObjectURL(file);
+            videoItems.unshift({ type: "local", src: objectUrl });
+            renderVideos();
+            showToast("ভিডিও যোগ হয়েছে!");
+        });
+
+        function deleteVideoItem(index) {
+            if (!isAdminLoggedIn) return;
+            videoItems.splice(index, 1);
+            try {
+                localStorage.setItem(STORAGE_KEY_VIDEOS, JSON.stringify(videoItems));
+            } catch (err) {}
+            renderVideos();
+            showToast("ভিডিও মুছে ফেলা হয়েছে।");
+        }
+
+        document.getElementById("admin-pin-input").addEventListener("keydown", function(e) {
+            if (e.key === "Enter") verifyAdminPin();
+        });
+
+        // Initial render
+        renderSiteData();
+        renderGallery();
+        renderVideos();
+    </script>
+
+</body>
+</html>
