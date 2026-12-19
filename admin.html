@@ -1,11 +1,183 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Admin Panel</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarek Rahman Arif | Admin Login</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #080808;
+  font-family: Arial, sans-serif;
+  color: white;
+  padding: 20px;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 400px;
+  padding: 40px 28px;
+  text-align: center;
+  background: #151515;
+  border: 1px solid #b89535;
+  border-radius: 18px;
+  box-shadow: 0 0 35px rgba(212,175,55,.13);
+}
+
+.logo {
+  color: #d4af37;
+  font-size: 29px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+h2 {
+  margin: 12px 0;
+  color: #f2d47c;
+}
+
+.subtitle {
+  color: #aaa;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.google-btn {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #d4af37;
+  border-radius: 9px;
+  background: #d4af37;
+  color: #111;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.google-btn:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+#message {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #f2d47c;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  margin-top: 35px;
+  font-size: 12px;
+  color: #777;
+}
+
+</style>
 </head>
+
 <body>
-<h1>Tarek Rahman Arif</h1>
-<h2>Admin Panel</h2>
-<p>Welcome!</p>
+
+<div class="login-box">
+
+  <div class="logo">TRA</div>
+
+  <h2>TAREK RAHMAN ARIF</h2>
+
+  <p class="subtitle">PREMIUM ADMIN PANEL</p>
+
+  <button class="google-btn" id="loginBtn">
+    Continue with Google
+  </button>
+
+  <p id="message">Authorized administrator only</p>
+
+  <div class="footer">
+    © 2026 Tarek Rahman Arif
+  </div>
+
+</div>
+
+<script type="module">
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  onAuthStateChanged,
+  signOut
+} from
+"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAZbQK_Nf9HYdszC7I3xqpbY2ZdvWFFwic",
+  authDomain: "tarek-rahman-arif.firebaseapp.com",
+  projectId: "tarek-rahman-arif",
+  storageBucket: "tarek-rahman-arif.firebasestorage.app",
+  messagingSenderId: "871805458428",
+  appId: "1:871805458428:web:5c980f7a3758d98885c479"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const provider = new GoogleAuthProvider();
+provider.setCustomParameters({
+  prompt: "select_account"
+});
+
+const allowedEmail = "md702076t@gmail.com";
+
+const loginBtn = document.getElementById("loginBtn");
+const message = document.getElementById("message");
+
+loginBtn.addEventListener("click", async () => {
+  loginBtn.disabled = true;
+  message.textContent = "Please wait...";
+
+  try {
+    const result = await signInWithPopup(auth, provider);
+    const email = result.user.email;
+
+    if (email !== allowedEmail) {
+      await signOut(auth);
+      message.textContent = "Access Denied! Unauthorized account.";
+      return;
+    }
+
+    message.textContent = "Login successful!";
+
+  } catch (error) {
+    message.textContent = "Login failed: " + error.message;
+  } finally {
+    loginBtn.disabled = false;
+  }
+});
+
+onAuthStateChanged(auth, async (user) => {
+  if (user && user.email !== allowedEmail) {
+    await signOut(auth);
+    message.textContent = "Unauthorized account.";
+  } else if (user) {
+    message.textContent = "Welcome, Administrator!";
+  }
+});
+
+</script>
+
 </body>
 </html>
